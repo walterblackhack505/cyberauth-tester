@@ -1,0 +1,13 @@
+{
+  "name": "cyberauth-tester",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local authentication security testing lab — convenience scripts (frontend lives in ./frontend)",
+  "scripts": {
+    "install:frontend": "npm --prefix frontend install",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test:frontend": "npm --prefix frontend test",
+    "typecheck": "npm --prefix frontend run typecheck"
+  }
+}

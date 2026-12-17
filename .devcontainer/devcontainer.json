@@ -1,0 +1,19 @@
+{
+  "name": "CyberAuth Tester",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "postCreateCommand": "python -m venv backend/.venv && backend/.venv/bin/pip install -r backend/requirements.txt && npm --prefix frontend install --no-audit --no-fund && cp -n .env.example .env || true",
+  "forwardPorts": [5173, 8000],
+  "portsAttributes": {
+    "5173": { "label": "CyberAuth UI (Vite)", "onAutoForward": "openBrowser" },
+    "8000": { "label": "CyberAuth API", "onAutoForward": "silent" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "bradlc.vscode-tailwindcss", "dbaeumer.vscode-eslint"],
+      "settings": { "python.defaultInterpreterPath": "backend/.venv/bin/python" }
+    }
+  }
+}

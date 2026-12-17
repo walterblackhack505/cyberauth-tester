@@ -1,0 +1,25 @@
+services:
+  cyberauth:
+    build: .
+    image: cyberauth-tester:latest
+    container_name: cyberauth-tester
+    # Published on the loopback interface only: the UI is never reachable from
+    # other machines. (The vulnerable lab itself has no network listener at all.)
+    ports:
+      - "127.0.0.1:${CYBERAUTH_PORT:-8000}:8000"
+    environment:
+      CYBERAUTH_LOG_LEVEL: ${CYBERAUTH_LOG_LEVEL:-INFO}
+      CYBERAUTH_LAB_HASH_ITERATIONS: ${CYBERAUTH_LAB_HASH_ITERATIONS:-250000}
+    volumes:
+      - cyberauth-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+volumes:
+  cyberauth-data:
